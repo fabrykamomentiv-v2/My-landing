@@ -116,8 +116,6 @@ img,video{display:block;max-width:100%}
 @keyframes tb{to{transform:translateY(-5px)}}
 .t-mk{left:-18%;bottom:22.5%;flex-direction:column;align-items:flex-start}
 .t-mk svg{margin-left:14%}
-.t-flake{right:-16%;top:21%;flex-direction:column;align-items:flex-end}
-.t-flake svg{transform:scaleX(-1);margin-right:4px}
 .t-egg{left:3%;top:10%;flex-direction:row-reverse;align-items:center}
 .t-egg svg{transform:rotate(90deg)}
 .say{position:absolute;left:-16%;bottom:27%;z-index:7;max-width:70%;background:#fff;color:#3B2A24;font:700 16px/1.3 var(--fm-font-body);padding:10px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 8px 20px rgba(60,30,10,.22);border:2px solid var(--d1);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
@@ -137,8 +135,6 @@ img,video{display:block;max-width:100%}
 .eye{transform-box:fill-box;transform-origin:center;transition:transform .12s}
 .wink .eye-r{transform:scaleY(.12)}
 .fx{position:absolute;border:0;background:none;padding:0;cursor:pointer;z-index:4;border-radius:50%}
-.flake{right:-12%;top:38%;font-size:44px;line-height:1;color:#fff;transition:color .4s,text-shadow .4s}
-.flake.on{color:var(--glow);text-shadow:0 0 14px var(--glow),0 0 32px rgba(198,255,0,.7)}
 .egg{left:-13%;top:6%;width:13%;aspect-ratio:52/66;height:auto}.egg svg{width:100%;height:100%}
 .egg.wob{animation:wob .5s}@keyframes wob{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
 .pt{position:absolute;pointer-events:none;z-index:9;animation:fly var(--t,1.4s) ease-out forwards}
@@ -307,11 +303,9 @@ img,video{display:block;max-width:100%}
  .stage{width:min(100%,360px,calc((100svh - 340px)*.8 + 70px));padding:0 30px 0 40px}
  .hero-in{padding-top:12px;gap:44px}
  .aicap{font-size:12.5px;left:26%;right:10px;bottom:10px;padding:4px 8px}
- .flake{font-size:34px}
  .tip-b b{font-size:12.5px;padding:6px 10px}
  .tip-b svg{width:24px;height:24px}
  .t-mk{left:-20%;bottom:23%}
- .t-flake{right:-18%;top:18%}
  .say{font-size:14px;left:-18%;max-width:80%}
  .t-spider{right:56px;bottom:6px}
  .show{grid-template-columns:1fr;justify-items:center}.labmk{width:150px}
@@ -1085,13 +1079,11 @@ function set(id,push){
  h+='</div><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>';
  if(t.id==='rodyna')h+='<div class="kid" id="kid">'+mk()+'</div>';
  h+='<button class="mkb" id="mkb" aria-label="Моментик: '+t.mt+'">'+mk(t.acc)+'</button>'+tip('t-mk',t.mt);
- if(t.fx==='snow')h+='<button class="fx flake" id="flake" aria-label="Сніжинка: засвітити">✻</button>'+tip('t-flake','Засвіти сніжинку');
  if(t.fx==='egg')h+='<button class="fx egg" id="egg" aria-label="Яйце-сюрприз: розкрити">'+EGG+'</button>'+tip('t-egg','Розкрий яйце');
  h+='<p class="aicap" id="aicap"></p></div>';
  h+='<div class="ctl'+(many?'':' off')+'" aria-label="Керування каруселлю"'+(many?'':' aria-hidden="true"')+'><button id="cp" aria-label="Попереднє фото"'+(many?'':' tabindex="-1"')+'>'+IC.prev+'</button><output class="cnt" id="cnt" aria-live="polite">1 / '+(t.sl?t.sl.length:0)+'</output><button id="cn" aria-label="Наступне фото"'+(many?'':' tabindex="-1"')+'>'+IC.next+'</button><button id="cpz" aria-label="'+(car.paused?'Відтворити':'Пауза')+'"'+(many?'':' tabindex="-1"')+'>'+(car.paused?IC.play:IC.pause)+'</button></div>';
  stage.innerHTML=h;
  bindMk(document.getElementById('mkb'),t);
- var f=document.getElementById('flake');if(f)f.onclick=function(){f.classList.toggle('on');done('.t-flake')};
  var g=document.getElementById('egg');if(g)g.onclick=function(){g.classList.remove('wob');void g.offsetWidth;g.classList.add('wob');burst(g,'candy',22);done('.t-egg')};
  snow.hidden=t.fx!=='snow'||RM;if(!snow.hidden&&!snow.children.length)makeSnow();
  if(t.fx==='peek'&&!RM)window._pk=setInterval(peek,5000);
