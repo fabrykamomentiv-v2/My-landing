@@ -566,6 +566,13 @@ html.fm-wait .top{opacity:0;animation:fmShow 0s 1.2s forwards}
 /* 22.11.2026 — опис набору в шторці (колонка description) */
 .ninfo p.ndesc{margin:12px 0 2px;color:#3B2A24;font-size:17px;line-height:1.55}
 .pdc figcaption .b3d{display:inline-block;margin-right:6px;padding:2px 7px 1px;border-radius:7px;background:#6C3BFF;color:#fff;font:800 11.5px/1.3 var(--fm-font-head);letter-spacing:.02em;vertical-align:2px}
+/* 30.11.2026 — кнопка «До наборів» (телефон, планшет, комп’ютер) */
+.tonb{position:fixed;right:12px;bottom:calc(12px + var(--fm-bottom-offset,0px) + env(safe-area-inset-bottom,0px));z-index:75;display:none;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 12px;border-radius:999px;border:2px solid #3B2A24;background:#fff;color:#3B2A24;font:700 15px/1 var(--fm-font-body);cursor:pointer;box-shadow:0 8px 20px rgba(60,30,10,.22);transition:bottom .2s,opacity .25s,transform .25s;opacity:0;transform:translateY(10px);pointer-events:none}
+.tonb svg{width:20px;height:20px;flex:0 0 auto}
+.tonb.on{opacity:1;transform:none;pointer-events:auto}
+[data-theme=halloween] .tonb{background:var(--acid);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--pink);font-family:var(--fm-font-head);font-weight:800}
+.tonb{display:inline-flex}
+@media(min-width:900px){.tonb{right:24px;bottom:calc(24px + var(--fm-bottom-offset,0px))}}
 </style>
 </head>
 <body>
@@ -865,6 +872,7 @@ html.fm-wait .top{opacity:0;animation:fmShow 0s 1.2s forwards}
 </div>
 
 <div class="bar" id="bar"><a class="btn js-order" href="#">Замовити момент</a></div>
+<button type="button" class="tonb" id="tonb" aria-label="Повернутися до наборів" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span>До наборів</span></button>
 <div class="nsheet" id="nsheet" hidden role="dialog" aria-modal="true" aria-labelledby="nsT">
  <div class="nback" data-nclose></div>
  <div class="npanel" id="npanel">
@@ -1239,7 +1247,12 @@ lsw.onclick=function(){light(!lab.classList.contains('dark'));var tl=lm.querySel
 
 /* --- sticky bar after hero CTA, toast --- */
 var bar=document.getElementById('bar'),ordSec=document.getElementById('zamovyty');
-function barUpd(){var c=html.dataset.theme==='halloween'?document.getElementById('ctahw'):document.getElementById('cta'),r=c.getBoundingClientRect(),inForm=ordSec.getBoundingClientRect().top<innerHeight,inl=false;[].forEach.call(document.querySelectorAll('.sec .js-order,#cards .acts2'),function(b){var q=b.getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<innerHeight)inl=true});var on=r.width>0&&r.bottom<0&&!inForm&&!inl;bar.classList.toggle('on',on);html.style.setProperty('--fm-bottom-offset',on?'76px':'0px')}
+function barUpd(){var c=html.dataset.theme==='halloween'?document.getElementById('ctahw'):document.getElementById('cta'),r=c.getBoundingClientRect(),inForm=ordSec.getBoundingClientRect().top<innerHeight,inl=false;[].forEach.call(document.querySelectorAll('.sec .js-order,#cards .acts2'),function(b){var q=b.getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<innerHeight)inl=true});var on=r.width>0&&r.bottom<0&&!inForm&&!inl;bar.classList.toggle('on',on);html.style.setProperty('--fm-bottom-offset',on?'76px':'0px');tonbUpd()}
+/* Кнопка «До наборів»: з’являється, коли розділ «Набори» вже повністю вище екрана; ховається, поки людина заповнює поле форми (30.11.2026) */
+var tonb=document.getElementById('tonb'),nbSec=document.getElementById('nabory');
+function tonbUpd(){if(!tonb||!nbSec)return;var ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);var on=nbSec.getBoundingClientRect().bottom<0&&!typing;if(tonb.classList.contains('on')!==on){tonb.classList.toggle('on',on);tonb.tabIndex=on?0:-1}}
+tonb.addEventListener('click',function(){goSec('nabory');window.fmEvent&&fmEvent('to_sets_click',{})});
+document.addEventListener('focusin',tonbUpd);document.addEventListener('focusout',function(){setTimeout(tonbUpd,50)});
 addEventListener('scroll',barUpd,{passive:true});setTimeout(barUpd,300);addEventListener('load',barUpd);setInterval(barUpd,800);addEventListener('resize',barUpd);
 var toast=document.getElementById('toast'),tt;function toastMsg(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)}
 [].forEach.call(document.querySelectorAll('.js-order'),function(a){a.addEventListener('click',function(e){e.preventDefault();if(menu.classList.contains('open'))openMenu(false);var pl=a.id==='cta'||a.id==='ctahw'?'hero':a.closest('.bar')?'sticky':a.closest('.menu')?'menu':(a.dataset.place||'other');window.fmOpenOrder&&fmOpenOrder({campaignId:window.FM_CAMPAIGN,occasion:CUR?CUR.title:'',place:pl})})});
