@@ -35,6 +35,7 @@
 [data-theme=osin]{--hb:#F7E2CB;--d1:#C8642E;--d2:#E59A2F;--d3:#9E2A2B;--tint:#FBEBD7;--tape:#FBEBD7;--bow:#C8642E;--bow2:#C8642E;--burger:#8A3E17;--ptr:#A5481C;--m-bg:#F7E2CB}
 [data-theme=kokhannia]{--hb:#FDE4DE;--d1:#E0483A;--d2:#3B2A24;--d3:#F5B0A4;--tint:#FFFFFF;--tape:#FFFFFF;--bow:#E0483A;--bow2:#E0483A;--burger:#B8352A;--ptr:#B8352A;--m-bg:#FDE4DE}
 [data-theme=ukraina]{--hb:#E8F0FB;--d1:#1E5BB8;--d2:#FFC233;--d3:#1E5BB8;--tint:#FFFFFF;--tape:#FFFFFF;--bow:#1E5BB8;--bow2:#FFC233;--burger:#1E5BB8;--ptr:#1E5BB8;--m-bg:#E8F0FB}
+[data-theme=zsu]{--hb:#E8F0FB;--d1:#1E5BB8;--d2:#FFC233;--d3:#1E5BB8;--tint:#FFFFFF;--tape:#FFFFFF;--bow:#1E5BB8;--bow2:#FFC233;--burger:#1E5BB8;--ptr:#1E5BB8;--m-bg:#E8F0FB}
 [data-theme=rodyna]{--hb:#FFE3CC;--d1:#D81B5C;--d2:#FFC233;--d3:#3DDBB0;--tint:#FFFFFF;--tape:#FFFFFF;--bow:#D81B5C;--bow2:#D81B5C;--burger:#3B2A24;--ptr:#D81B5C;--m-bg:#FFE3CC}
 [data-theme=halloween]{--hb:#12062a;--ht:#fff4e0;--hm:#e3d6f3;--tape:#c6ff00;--tapet:#0d0420;--m-bg:#0d0420;--m-text:#fff4e0;--m-card:#1f0f42}
 *,*::before,*::after{box-sizing:border-box;margin:0}
@@ -527,7 +528,7 @@ html.fm-wait .top{opacity:0;animation:fmShow 0s 1.2s forwards}
 /* «Полароїди» на першому екрані в усіх темах, крім Геловіну (04.11.2026) */
 :root{--ptape:#E7C9A1}
 [data-theme=zyma]{--ptape:#BFD3EE}[data-theme=vesna-velykden]{--ptape:#CDEBB3}[data-theme=lito]{--ptape:#A8E1DC}[data-theme=osin]{--ptape:#EDB46A}
-[data-theme=kokhannia]{--ptape:#F5B0A4}[data-theme=ukraina]{--ptape:#FFD457}[data-theme=rodyna]{--ptape:#FFC9A8}
+[data-theme=kokhannia]{--ptape:#F5B0A4}[data-theme=ukraina],[data-theme=zsu]{--ptape:#FFD457}[data-theme=rodyna]{--ptape:#FFC9A8}
 .aicap{display:none!important}
 .pdeck{position:relative;aspect-ratio:4/5;touch-action:pan-y}
 .pdc{position:absolute;left:11%;right:11%;top:5%;bottom:auto;margin:0;background:#fff;padding:10px 10px 0;border-radius:20px;box-shadow:0 14px 30px rgba(60,30,10,.22);transition:transform .55s cubic-bezier(.3,1.3,.5,1),opacity .4s;opacity:0;pointer-events:none}
@@ -540,7 +541,7 @@ html.fm-wait .top{opacity:0;animation:fmShow 0s 1.2s forwards}
 .pdc.q1{opacity:1;z-index:2;transform:translate(44%,16px) rotate(7deg) scale(.84)}
 .pdc.q2{opacity:1;z-index:1;transform:translate(-44%,24px) rotate(-8deg) scale(.8)}
 .pdc.q3,.pdc.q4{opacity:0}
-[data-theme=ukraina] .pdc.q0{transform:none}[data-theme=ukraina] .pdc.q1{transform:translate(42%,12px) rotate(3deg) scale(.84)}[data-theme=ukraina] .pdc.q2{transform:translate(-42%,12px) rotate(-3deg) scale(.84)}
+[data-theme=ukraina] .pdc.q0,[data-theme=zsu] .pdc.q0{transform:none}[data-theme=ukraina] .pdc.q1,[data-theme=zsu] .pdc.q1{transform:translate(42%,12px) rotate(3deg) scale(.84)}[data-theme=ukraina] .pdc.q2,[data-theme=zsu] .pdc.q2{transform:translate(-42%,12px) rotate(-3deg) scale(.84)}
 [data-theme=zyma] .pdc{box-shadow:0 14px 30px rgba(5,20,50,.4)}
 @media(max-width:899px){.pdc figcaption{font-size:13.5px;padding:8px 4px 11px}.pdc.q1{transform:translate(36%,14px) rotate(7deg) scale(.82)}.pdc.q2{transform:translate(-36%,20px) rotate(-8deg) scale(.78)}}
 @media(prefers-reduced-motion:reduce){.pdc{transition:none}}
@@ -571,6 +572,8 @@ html.fm-wait .top{opacity:0;animation:fmShow 0s 1.2s forwards}
 [data-theme=halloween] .tonb{background:var(--acid);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--pink);font-family:var(--fm-font-head);font-weight:800}
 .tonb{display:inline-flex}
 @media(min-width:900px){.tonb{right:24px;bottom:calc(24px + var(--fm-bottom-offset,0px))}}
+/* 01.12.2026 — тема «Захисники» (zsu): спокійна, без руху й ігрових ефектів */
+[data-theme=zsu] .burger::after{display:none}[data-theme=zsu] .ptr,[data-theme=zsu] .tip-b{animation:none}[data-theme=zsu] .mkb{cursor:default}
 </style>
 </head>
 <body>
@@ -908,7 +911,7 @@ var T=[
   sl:[],
   tape:'Пакування з печаткою ★ Самовивіз в Апостоловому ★ Нова пошта та Укрпошта ★ 3D-друк на замовлення ★ '},
  {id:'halloween',name:'Геловін',c:'#c6ff00',ptr:'Тицяй, якщо не страшно!',tape:'Геловін 31.10 ★ Видача в Апостоловому ★ Нова пошта та Укрпошта ★ Привиди світяться в темряві ★ '},
- {id:'zyma',mt:'Підморгни мені!',name:'Зима',c:'#163A70',kicker:'Зимовий куточок',title:'Святвечір і Різдво',lead:'Набори на Святвечір і Різдво — 24–25 грудня та 6–7 січня. Крафтове пакування з печаткою за бажанням',acc:'scarf',fx:'snow',hint:'Торкніться сніжинки біля арки — вона засвітиться',ptr:'Тицяй сюди',
+ {id:'zyma',mt:'Підморгни мені!',name:'Зима',c:'#163A70',kicker:'Зимовий куточок',title:'Святвечір і Різдво',lead:'Набори на Святвечір і Різдво — 24–25 грудня та 6–7 січня. Крафтове пакування з печаткою за бажанням',acc:'scarf',fx:'snow',hint:'Торкніться Моментика — він підморгне',ptr:'Тицяй сюди',
   sl:[S(A['z1.jpg'],'Набір із двох горняток у коробці «З Новим роком та Різдвом Христовим»'),S(A['z2.jpg'],'Адвент-календарі на 24 віконця'),S(A['z3.jpg'],'Шоколадний Миколай у червоних подарункових коробках'),S(A['z4.jpg'],'Сніжинки з 3D-друку на ялинці: білі вдень і зелені в темряві'),S(A['zvid.mp4'],'Відео: дерев’яні фігурки для розпису',0,1,A['zvid.jpg']),S(A['z6.jpg'],'Набір «Моя ялинка»: синя коробка з білими кульками для розпису')],
   tape:'Адвент ★ Миколай ★ Святвечір і Різдво ★ Новий рік ★ 3D-сніжинки, що світяться ★ '},
  {id:'vesna-velykden',mt:'Підморгни!',name:'Весна й Великдень',c:'#7CC85A',kicker:'Весняний куточок',title:'Благовіщення і Великдень',lead:'Великодні набори: яйця-сюрпризи з 3D-друку, солодощі й крафтове пакування',acc:'flower',fx:'egg',hint:'Торкніться яйця біля арки — воно розкриється',ptr:'Зазирни сюди',
@@ -917,8 +920,9 @@ var T=[
  {id:'lito',mt:'Влаштуй пелюстковий дощ',tmp:1,sl:[L(S(A['b3.jpg'],'Органайзер для олівців з 3D-друку з кольоровими олівцями й вазоном'),'3D-друк','Органайзер для олівців'),L(S(A['x3d13.jpg'],'Органайзер для олівців і кашпо з 3D-друку, колаж'),'3D-друк','Кашпо й органайзери'),L(S(A['bd1.jpg'],'Закатні значки з власними фото та малюнками'),'Значки','Значки з вашими фото'),L(S(A['x3d14.jpg'],'Головоломка, гнучкі змійка й павуки з 3D-друку, колаж'),'3D-друк','Іграшки з 3D-друку')],name:'Літо',c:'#2FB5B0',kicker:'Літній куточок',title:'Купала і літнє сонцестояння',lead:'Літні подарунки на Купала й сонцестояння',acc:'wreath',fx:'petals',hint:'Торкніться Моментика — посиплються пелюстки',ptr:'Тицяй сюди',tape:'Трійця ★ Купала ★ Спас ★ Літні подарунки ★ '},
  {id:'osin',mt:'Отримай листопад',tmp:1,sl:[L(S(A['hw04b.jpg'],'Помаранчева коробка, перев’язана стрічкою, на осінньому листі'),'Набори','Коробка на осінньому листі'),L(S(A['pk1.jpg'],'Подарунок у крафт-папері з джутовим шпагатом і сургучною печаткою серед осіннього листя'),'Пакування','Крафт із печаткою'),L(S(A['x3d06.jpg'],'Фіолетова подарункова коробка з 3D-друку з білим бантом'),'3D-друк','Коробка з бантом'),L(S(A['pk6.jpg'],'Крафтовий конверт із мідною сургучною печаткою For you'),'Пакування','Лист у конверті з печаткою')],name:'Осінь',c:'#C8642E',kicker:'Осінній куточок',title:'Покрова і осіннє рівнодення',lead:'Осінні подарунки на Покрову й рівнодення',acc:'leaf',fx:'leaves',hint:'Торкніться Моментика — закружляє листя',ptr:'Зазирни сюди',tape:'Покрова ★ Осіннє рівнодення ★ Затишні подарунки ★ '},
  {id:'kokhannia',mt:'Отримай комплімент',fx:'compliment',tmp:1,sl:[L(S(A['x3d03.jpg'],'Фіолетова подарункова коробка з 3D-друку з бантом'),'3D-друк','Коробка з бантом'),L(S(A['pk1.jpg'],'Подарунок у крафт-папері з джутовим шпагатом і сургучною печаткою'),'Пакування','Крафт із печаткою'),L(S(A['bd1.jpg'],'Закатні значки з власними фото та малюнками'),'Значки','Значки з вашими фото'),L(S(A['x3d01.jpg'],'Деталі й готова подарункова коробка з 3D-друку, колаж'),'3D-друк','Коробка: від деталей до подарунка')],name:'Кохання',c:'#E0483A',kicker:'Куточок кохання',title:'Міжнародний день чоловіків',lead:NEED,hint:'Без фішки: серце з’являється лише на Валентина',ptr:'Зазирни сюди',tape:'День чоловіків ★ День Святого Валентина ★ 8 Березня ★ '},
- {id:'ukraina',mt:'Привітайся',name:'Україна',c:'#1E5BB8',kicker:'Український куточок',title:'День Прапора і День Незалежності',lead:NEED,hint:'Спокійна тема без ігрових ефектів. На День ЗСУ й День захисників — без Моментика',ptr:'Меню тут',
+ {id:'ukraina',mt:'Привітайся',name:'Україна',c:'#1E5BB8',kicker:'Український куточок',title:'День Прапора і День Незалежності',lead:NEED,hint:'Спокійна тема без ігрових ефектів. Для Дня ЗСУ й Дня захисників — окрема тема zsu',ptr:'Меню тут',
   sl:[S(A['u1.jpg'],'Синьо-жовта скринька-серце з 3D-друку'),S(A['u2.jpg'],'Скринька-серце синьо-жовта на підставці'),S(A['u3.jpg'],'Скринька-серце у кольорах прапора України, колаж')],tape:'День Незалежності ★ День вишиванки ★ День Конституції ★ '},
+ {id:'zsu',mt:'',name:'Захисники',c:'#1E5BB8',kicker:'Дякуємо захисникам',title:'Дякуємо тим, хто береже наші миті',lead:'Подякуйте своїм захисникам і захисницям теплим подарунком. Доставка по Україні.',acc:'zsu',fx:'calm',hint:'Шанобливий образ: Моментик без гри й підморгування',ptr:'Меню тут',sl:[],tape:'День Збройних Сил України · День захисників і захисниць · Професійні свята військових · Дякуємо захисникам · '},
  {id:'rodyna',mt:'Поклич малого',tmp:1,sl:[L(S(A['x3d05.jpg'],'Відкрита коробка з 3D-друку з цукерками й серцем'),'3D-друк','Коробка із солодощами'),L(S(A['b4.jpg'],'Скринька-серце з 3D-друку з фоторамкою всередині'),'3D-друк','Скринька з родинним фото'),L(S(A['bd1.jpg'],'Закатні значки з власними фото та малюнками'),'Значки','Значки з вашими фото'),L(S(A['b3.jpg'],'Органайзер для олівців з 3D-друку'),'3D-друк','Органайзер для олівців')],name:'Родина',c:'#FFC233',kicker:'Родинний куточок',title:'День матері',lead:NEED,fx:'peek',hint:'Торкніться Моментика — малий визирне',ptr:'Тицяй сюди',tape:'День матері ★ День батька ★ Випускні ★ День знань ★ День вчителя ★ '}
 ];
 var ITEMS={'HW-01':['Франкенштейн',1,'hw01.jpg','Набір «Франкенштейн»: зелена коробка з обличчям монстра'],'HW-02':['Гарбуз',1,'hw02.jpg','Набір «Гарбуз»: помаранчева коробка-гарбуз'],'HW-03':['З кажанами',1,'hw03.jpg','Набір «З кажанами»'],
@@ -941,7 +945,7 @@ function brandSets(day,win){
 }
 var BFIRST=L(S(A['p3d2.jpg'],'Фіолетова подарункова коробка з 3D-друку з цукерками'),'3D-друк','Коробка із солодощами');
 function brandBuild(){var r=brandSets(TODAY,false);return [BFIRST].concat(r.sl,BASE)}
-var ORDER=['brand','kokhannia','rodyna','ukraina','zyma','vesna-velykden','lito','osin','halloween'];T.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id)});
+var ORDER=['brand','kokhannia','rodyna','ukraina','zsu','zyma','vesna-velykden','lito','osin','halloween'];T.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id)});
 /* Фото й тексти тем (погоджено замовницею 03–04.11.2026) */
 (function(){function g(id){return T.filter(function(x){return x.id===id})[0]}
  function N(f,n,a,go){var o=S(A[f],a||n);o.name=n;if(go)o.go=go;return o}
@@ -954,6 +958,7 @@ var ORDER=['brand','kokhannia','rodyna','ukraina','zyma','vesna-velykden','lito'
  var k=g('kokhannia');k.sl=[N('pk8.jpg','Лист із печаткою-трояндою','Лист у конверті із сургучною печаткою-трояндою','sec:pack'),N('p3d3.jpg','Рамка-серце з фото','Рамка-серце з 3D-друку з фото','sec:lab'),N('pk5.jpg','Печатка з ініціалом','Сургучна печатка з ініціалом','sec:pack'),N('bd3.jpg','Значок з вашим малюнком','Закатний значок з малюнком','sec:badges')];
  k.lead='Подарунки для коханих: рамка-серце з вашим фото або ваша ідея, надрукована на 3D-принтері, лист у конверті з печаткою з ініціалом і солодкий набір у крафтовому пакуванні';
  var u=g('ukraina');u.sl=[N('p3d4.jpg','Синьо-жовте серце','Синьо-жовте серце з 3D-друку','sec:lab'),N('p3d3.jpg','Синьо-жовті серця','Синьо-жовті серця з 3D-друку і рамка-серце з фото','sec:lab'),N('p3d2.jpg','Коробка із серцем','Фіолетова коробка з 3D-друку з цукерками і синьо-жовте серце','sec:lab')];
+ g('zsu').sl=u.sl.slice();
  u.lead='Синьо-жовті серця, набори, значки, магніти та брелоки до державних свят. Подарунки, якими хочеться ділитися';
  var r=g('rodyna');r.sl=[N('p3d2.jpg','Коробка із солодощами','Фіолетова коробка з 3D-друку з цукерками','sec:lab'),N('p3d3.jpg','Рамка-серце з родинним фото','Рамка-серце з 3D-друку з фото','sec:lab'),N('bd4.jpg','Іменний значок першокласниці','Іменний значок першокласниці','sec:badges'),N('p3d5.jpg','Органайзер для олівців','Органайзер для олівців з 3D-друку','sec:lab'),N('lt2.jpg','Альбоми','Альбоми для спогадів у подарунковому оформленні','sec:lab')];
  r.lead='Родинні набори, статуетки у формі серця, настільні фрази вдячності, надруковані на 3D-принтері, значки та магніти з дитячими малюнками. Скажіть «дякую» так, щоб запам’яталося';
@@ -1000,7 +1005,7 @@ function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return
 /* Назва в лапках без подвоєння: «Адвент-календар «…»» не беремо в лапки вдруге і не додаємо «Набір» (22.11.2026) */
 function qt(t){t=String(t==null?'':t);return t.indexOf('«')>=0?t:'«'+t+'»'}
 function setNm(t){t=String(t==null?'':t);return t.indexOf('«')>=0?t:'Набір «'+t+'»'}
-var THEMES=['brand','kokhannia','rodyna','ukraina','zyma','vesna-velykden','lito','osin','halloween'];
+var THEMES=['brand','kokhannia','rodyna','ukraina','zsu','zyma','vesna-velykden','lito','osin','halloween'];
 function pickCampaign(){
  /* 1) рішення таблиці: «Зараз на першому екрані» = так (з урахуванням «Ручний показ до») */
  var hn=DATA.campaigns.filter(function(c){return c.hero_now==='так'})[0];
@@ -1023,7 +1028,7 @@ function logo(id){
  if(id==='vesna-velykden')x='<g transform="translate(60 22)"><circle r="6" cy="-8" fill="#FFC233"/><circle r="6" cx="8" fill="#FFC233"/><circle r="6" cy="8" fill="#FFC233"/><circle r="6" cx="-8" fill="#FFC233"/><circle r="5" fill="#F08AA6"/></g>';
  if(id==='lito'){var r='';for(var i=0;i<10;i++){var a=i*Math.PI/5+.3,x1=60+Math.cos(a)*44,y1=66+Math.sin(a)*44,x2=60+Math.cos(a)*54,y2=66+Math.sin(a)*54;if(y2<40)continue;r+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>'}x='<g stroke="#FFC233" stroke-width="6" stroke-linecap="round">'+r+'</g>'}
  if(id==='osin')loops='<path d="M60 26C44 26 34 14 36 4C50 4 60 14 60 26Z" fill="#E59A2F" stroke="'+c+'" stroke-width="4"/><path d="M60 26C76 26 86 14 84 4C70 4 60 14 60 26Z" fill="#C8642E" stroke="'+c+'" stroke-width="4"/>';
- if(id==='ukraina')ring='<path d="M28 66A32 32 0 0 1 92 66" fill="none" stroke="#1E5BB8" stroke-width="10"/><path d="M92 66A32 32 0 0 1 28 66" fill="none" stroke="#FFC233" stroke-width="10"/>';
+ if(id==='ukraina'||id==='zsu')ring='<path d="M28 66A32 32 0 0 1 92 66" fill="none" stroke="#1E5BB8" stroke-width="10"/><path d="M92 66A32 32 0 0 1 28 66" fill="none" stroke="#FFC233" stroke-width="10"/>';
  if(id==='kokhannia')x='<path d="M60 92C52 86 46 81 46 75C46 70 52 67 56 71L60 75L64 71C68 67 74 70 74 75C74 81 68 86 60 92Z" fill="#E0483A"/>';
  return '<svg viewBox="0 0 120 120">'+ring+stem+loops+x+'</svg>';
 }
@@ -1041,6 +1046,7 @@ function deco(id){
  if(id==='lito'||id==='rodyna'){var cols=id==='lito'?['#FFC233','#2FB5B0','#F08AA6']:['#D81B5C','#FFC233','#3DDBB0','#FFFFFF'];return wrap(rope.replace('ROPE','#A07E62')+items(function(x,k){var y=yAt(x);return '<path d="M'+(x-13)+' '+y+'A13 15 0 0 0 '+(x+13)+' '+y+'Z" fill="'+cols[k%cols.length]+'"/>'},40,20))}
  if(id==='osin')return wrap(rope.replace('ROPE','#A07E62')+items(function(x,k){var y=yAt(x),c=['#C8642E','#E59A2F','#9E2A2B'][k%3];return '<path transform="translate('+x+' '+y+') rotate('+(k%2?30:-30)+')" d="M0 0C-10 4 -12 16 -4 22C6 18 10 8 0 0Z" fill="'+c+'"/>'},44,22));
  if(id==='kokhannia')return wrap(rope.replace('ROPE','#B8352A')+items(function(x,k){var y=yAt(x)+2;return '<path transform="translate('+x+' '+y+') scale(.9)" d="M0 18C-8 12 -14 7 -14 1C-14 -4 -8 -7 -4 -3L0 1L4 -3C8 -7 14 -4 14 1C14 7 8 12 0 18Z" fill="'+(k%2?'#E0483A':'#F5B0A4')+'"/>'},56,28));
+ if(id==='zsu')return '<svg viewBox="0 0 '+w+' 40" preserveAspectRatio="xMidYMin slice"><path d="M0 10H'+w+'" stroke="#1E5BB8" stroke-width="8"/><path d="M0 20H'+w+'" stroke="#FFC233" stroke-width="8"/></svg>';
  if(id==='ukraina'){var p1='M0 10',p2='M0 22';for(i=0;i<w;i+=80){p1+=' Q'+(i+40)+' 0 '+(i+80)+' 10';p2+=' Q'+(i+40)+' 32 '+(i+80)+' 22'}return '<svg viewBox="0 0 '+w+' 40" preserveAspectRatio="xMidYMin slice"><path d="'+p1+'" fill="none" stroke="#1E5BB8" stroke-width="8"/><path d="'+p2+'" fill="none" stroke="#FFC233" stroke-width="8"/></svg>'}
  return '';
  function wrap(x){return '<svg viewBox="0 0 '+w+' 40" preserveAspectRatio="xMidYMin slice">'+x+'</svg>'}
@@ -1049,8 +1055,10 @@ function deco(id){
 function mk(acc,glow){
  var o=glow?'#C6FF00':'#A07E62',b=glow?'none':'#F3D7AE',tw=glow?'#C6FF00':'#C49A6C',e=glow?'#C6FF00':'#3B2A24',bw=glow?'none':'var(--bow)',bw2=glow?'none':'var(--bow2)';
  var s='<svg viewBox="0 0 140 150" aria-hidden="true"><circle cx="70" cy="90" r="46" fill="'+b+'" stroke="'+o+'" stroke-width="'+(glow?4:2.5)+'"/><path d="M70 46V135" stroke="'+tw+'" stroke-width="6" stroke-linecap="round"/><path d="M70 44C58 26 38 30 47 43C52 50 64 46 70 44Z" fill="'+bw+'" stroke="'+o+'" stroke-width="2"/><path d="M70 44C82 26 102 30 93 43C88 50 76 46 70 44Z" fill="'+bw2+'" stroke="'+o+'" stroke-width="2"/><ellipse class="eye" cx="54" cy="87" rx="4.2" ry="5.4" fill="'+e+'"/><ellipse class="eye eye-r" cx="86" cy="87" rx="4.2" ry="5.4" fill="'+e+'"/>';
- if(!glow)s+='<circle cx="55.5" cy="85" r="1.5" fill="#fff"/><circle cx="87.5" cy="85" r="1.5" fill="#fff"/><circle cx="45" cy="100" r="6" fill="#F08AA6" opacity=".55"/><circle cx="95" cy="100" r="6" fill="#F08AA6" opacity=".55"/>';
- s+='<path d="M62 101Q70 108 78 101" fill="none" stroke="'+e+'" stroke-width="3" stroke-linecap="round"/>';
+ var calm=acc==='zsu';
+ if(!glow)s+='<circle cx="55.5" cy="85" r="1.5" fill="#fff"/><circle cx="87.5" cy="85" r="1.5" fill="#fff"/>'+(calm?'':'<circle cx="45" cy="100" r="6" fill="#F08AA6" opacity=".55"/><circle cx="95" cy="100" r="6" fill="#F08AA6" opacity=".55"/>');
+ s+=calm?'<path d="M64 103Q70 106 76 103" fill="none" stroke="'+e+'" stroke-width="3" stroke-linecap="round"/>':'<path d="M62 101Q70 108 78 101" fill="none" stroke="'+e+'" stroke-width="3" stroke-linecap="round"/>';
+ if(calm)s+='<path d="M66 46L58 66" stroke="#1E5BB8" stroke-width="5" stroke-linecap="round"/><path d="M74 46L82 66" stroke="#FFC233" stroke-width="5" stroke-linecap="round"/>';
  if(acc==='scarf')s+='<path d="M32 120Q70 140 108 120" fill="none" stroke="#D81B5C" stroke-width="9" stroke-linecap="round"/><path d="M98 124L104 146" stroke="#D81B5C" stroke-width="8" stroke-linecap="round"/>';
  if(acc==='flower')s+='<g transform="translate(108 30)"><circle r="7" cy="-9" fill="#FFC233"/><circle r="7" cx="9" fill="#FFC233"/><circle r="7" cy="9" fill="#FFC233"/><circle r="7" cx="-9" fill="#FFC233"/><circle r="5" fill="#F08AA6"/></g>';
  if(acc==='wreath')s+='<g stroke="#A07E62" stroke-width="1"><circle cx="34" cy="62" r="7" fill="#FFC233"/><circle cx="106" cy="62" r="7" fill="#FFC233"/></g><circle cx="44" cy="52" r="6" fill="#F08AA6"/><circle cx="96" cy="52" r="6" fill="#F08AA6"/><circle cx="56" cy="47" r="5" fill="#7CC85A"/><circle cx="84" cy="47" r="5" fill="#7CC85A"/>';
@@ -1084,7 +1092,7 @@ function set(id,push){
  (t.sl||[]).forEach(function(s,i){var n=t.sl.length;h+='<figure class="pdc sl'+(i?'':' on q0')+(n>1&&i===1?' q1':'')+(n>2&&i===n-1?' q2':'')+'"'+(s.go?' data-go="'+esc(s.go)+'"':'')+'><div class="pph"><img src="'+R(s.src)+'" alt="'+esc(s.alt)+'"'+(i>2?' loading="lazy"':'')+'></div><figcaption>'+(is3d(s)?'<span class="b3d">3D</span>':'')+esc(s.name||s.alt)+'</figcaption></figure>'});
  h+='</div><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>';
  if(t.id==='rodyna')h+='<div class="kid" id="kid">'+mk()+'</div>';
- h+='<button class="mkb" id="mkb" aria-label="Моментик: '+t.mt+'">'+mk(t.acc)+'</button>'+tip('t-mk',t.mt);
+ h+=t.fx==='calm'?'<span class="mkb" id="mkb" aria-hidden="true">'+mk(t.acc)+'</span>':'<button class="mkb" id="mkb" aria-label="Моментик: '+t.mt+'">'+mk(t.acc)+'</button>'+tip('t-mk',t.mt);
  if(t.fx==='egg')h+='<button class="fx egg" id="egg" aria-label="Яйце-сюрприз: розкрити">'+EGG+'</button>'+tip('t-egg','Розкрий яйце');
  h+='<p class="aicap" id="aicap"></p></div>';
  h+='<div class="ctl'+(many?'':' off')+'" aria-label="Керування каруселлю"'+(many?'':' aria-hidden="true"')+'><button id="cp" aria-label="Попереднє фото"'+(many?'':' tabindex="-1"')+'>'+IC.prev+'</button><output class="cnt" id="cnt" aria-live="polite">1 / '+(t.sl?t.sl.length:0)+'</output><button id="cn" aria-label="Наступне фото"'+(many?'':' tabindex="-1"')+'>'+IC.next+'</button><button id="cpz" aria-label="'+(car.paused?'Відтворити':'Пауза')+'"'+(many?'':' tabindex="-1"')+'>'+(car.paused?IC.play:IC.pause)+'</button></div>';
@@ -1114,7 +1122,7 @@ function show(i){var sl=stage.querySelectorAll('.sl'),d=stage.querySelectorAll('
  sl.forEach(function(s,k){var r=(k-car.i+car.n)%car.n;s.classList.toggle('q0',r===0);s.classList.toggle('q1',r===1);s.classList.toggle('q2',car.n>2&&r===car.n-1);s.classList.toggle('q3',car.n>3&&r===2);s.classList.toggle('q4',car.n>4&&r===car.n-2);s.classList.toggle('on',k===car.i);var v=s.querySelector('video');if(v){if(k===car.i&&!RM)v.play().catch(function(){});else v.pause()}});
  var cn=document.getElementById('cnt');if(cn)cn.textContent=(car.i+1)+' / '+car.n;caption(cur,car.i)}
 function caption(t,i){var c=document.getElementById('aicap'),s=t.sl[i];if(!c)return;c.innerHTML=(s.sec?'<b>'+s.sec+'</b> · '+s.name:'')+''}
-function bindMk(el,t){if(!el)return;var go=function(){var s=el.querySelector('svg');if(s&&t.fx!=='petals'&&t.fx!=='leaves'){s.classList.add('wink');setTimeout(function(){s.classList.remove('wink')},450)}
+function bindMk(el,t){if(!el)return;if(t.fx==='calm'){el.onclick=null;el.onkeydown=null;return}var go=function(){var s=el.querySelector('svg');if(s&&t.fx!=='petals'&&t.fx!=='leaves'){s.classList.add('wink');setTimeout(function(){s.classList.remove('wink')},450)}
  done('.t-mk');if(t.fx==='compliment')say(el);
  if(t.fx==='petals')burst(el,'petal',26);if(t.fx==='leaves')burst(el,'leaf',18);if(t.fx==='peek')peek()};
  el.onclick=go;el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
@@ -1323,7 +1331,7 @@ function hwDates(){if(!CUR||CUR.theme!=='halloween')return;var man=CUR.hero_manu
  document.getElementById('hwpill').textContent=man?'Геловін-набори до '+fmtD(d):'Геловін, '+fmtD(d);
  document.getElementById('cdl').textContent=man?'До кінця замовлень лишилось:':'До Геловіну лишилось:'}
 function start(){CUR=pickCampaign();hwDates();var th=Q.get('theme');var id=T.some(function(x){return x.id===th})?th:(CUR?CUR.theme:'brand');
- var tt=T.filter(function(x){return x.id===id})[0];if(tt&&CUR&&id!=='halloween'&&id!=='brand'){tt.title=CUR.title;if(CUR.subtitle)tt.lead=esc(CUR.subtitle)}
+ var tt=T.filter(function(x){return x.id===id})[0];if(tt&&CUR&&id!=='halloween'&&id!=='brand'&&id!=='zsu'){tt.title=CUR.title;if(CUR.subtitle)tt.lead=esc(CUR.subtitle)}
  if(tt&&tt.lead&&tt.lead.indexOf('ПОТРІБНО')>=0)tt.lead='Подарунки до свята — набори, 3D-друк і значки';
  buildSections();set(id,false)}
 /* «Привід» у формі: підказка — найближче свято з активних кампаній (без Адвенту); інакше — день народження (23.11.2026) */
