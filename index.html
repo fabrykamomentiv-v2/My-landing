@@ -1333,7 +1333,7 @@ function hwDates(){if(!CUR||CUR.theme!=='halloween')return;var man=CUR.hero_manu
  document.getElementById('hwpill').textContent=man?'Геловін-набори до '+fmtD(d):'Геловін, '+fmtD(d);
  document.getElementById('cdl').textContent=man?'До кінця замовлень лишилось:':'До Геловіну лишилось:'}
 function start(){CUR=pickCampaign();hwDates();var th=Q.get('theme');var id=T.some(function(x){return x.id===th})?th:(CUR?CUR.theme:'brand');
- var tt=T.filter(function(x){return x.id===id})[0];if(tt&&CUR&&id!=='halloween'&&id!=='brand'&&id!=='zsu'){tt.title=CUR.title;if(CUR.subtitle)tt.lead=esc(CUR.subtitle)}
+ var tt=T.filter(function(x){return x.id===id})[0];/* Тексти кампанії — лише в темі цієї кампанії; у перегляді ?theme= інша тема показує власні тексти (04.12.2026) */if(tt&&CUR&&CUR.theme===id&&id!=='halloween'&&id!=='brand'&&id!=='zsu'){tt.title=CUR.title;if(CUR.subtitle)tt.lead=esc(CUR.subtitle)}
  if(tt&&tt.lead&&tt.lead.indexOf('ПОТРІБНО')>=0)tt.lead='Подарунки до свята — набори, 3D-друк і значки';
  buildSections();set(id,false)}
 /* «Привід» у формі: підказка — найближче свято з активних кампаній (без Адвенту); інакше — день народження (23.11.2026) */
